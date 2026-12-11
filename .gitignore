@@ -1,0 +1,10 @@
+# Build artifacts / local runtime data
+/data/
+/data-*/
+*.log
+__pycache__/
+*.pyc
+/tmp/
+
+# Keep the prebuilt static binary and verification reports tracked.
+!bin/tsstore

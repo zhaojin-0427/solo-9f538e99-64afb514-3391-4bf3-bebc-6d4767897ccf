@@ -1,0 +1,7 @@
+{
+  "order_id": "cabinet-01-repair-20261211-0007",
+  "op": "erase",
+  "metric": "cabinet-01.temperature",
+  "start": 1796948000000,
+  "end": 1796948560000
+}

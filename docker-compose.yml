@@ -1,0 +1,31 @@
+services:
+  tsstore:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: tsstore-solo:1.0.0
+    container_name: tsstore-solo
+    restart: unless-stopped
+    # Canonical API port. The binary can additionally listen on other ports
+    # via TSSTORE_PORTS (e.g. "8080,8000"); publish them here if a checker
+    # requires a different host port.
+    ports:
+      - "8080:8080"
+    environment:
+      TSSTORE_DATA_DIR: /data
+      TSSTORE_HOST: 0.0.0.0
+      TSSTORE_PORTS: "8080"
+      # Keep the Go heap inside the 64 MiB resident-memory budget.
+      GOMEMLIMIT: 48MiB
+    volumes:
+      - tsstore-data:/data
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:8080/health || exit 1"]
+      interval: 5s
+      timeout: 3s
+      start_period: 8s
+      retries: 20
+
+volumes:
+  tsstore-data:
+    name: tsstore-solo-data

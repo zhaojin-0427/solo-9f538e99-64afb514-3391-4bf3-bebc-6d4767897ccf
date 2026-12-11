@@ -1,0 +1,82 @@
+{
+  "suite": "chaos",
+  "name": "torn-wal-tail-powerloss-recovery",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 830,
+  "checks": [
+    {
+      "ok": true,
+      "label": "torn server healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "confirmed order A",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-torn-a', 'seq': 1, 'server_time': '2026-12-11T01:14:38.80704368Z'}"
+    },
+    {
+      "ok": true,
+      "label": "WAL segment exists",
+      "detail": "['/workspace/verification/full-run/servers/chaos-torn/data/wal/wal-000001.log']"
+    },
+    {
+      "ok": true,
+      "label": "restart after torn tail",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "confirmed A fully preserved after torn tail",
+      "detail": "1000"
+    },
+    {
+      "ok": true,
+      "label": "A idempotent after recovery with same seq",
+      "detail": "{'committed': True, 'idempotent': True, 'items': 1000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-torn-a', 'seq': 1, 'server_time': '2026-12-11T01:14:39.079184947Z'}"
+    },
+    {
+      "ok": true,
+      "label": "sequence did not advance from torn frame",
+      "detail": "{'ok': True, 'seq': 1}"
+    },
+    {
+      "ok": true,
+      "label": "new order after recovery gets next seq",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '81076a9d-torn-c', 'seq': 2, 'server_time': '2026-12-11T01:14:39.082715908Z'}"
+    },
+    {
+      "ok": true,
+      "label": "compact after torn recovery",
+      "detail": "{'compacted': True, 'gen': 2, 'memory_rss_bytes': 7229440, 'ok': True, 'points_live': 1001, 'seg_bytes': 28058, 'seq': 2, 'stats': {'ok': True, 'service': 'tsstore', 'version': '1.0.0', 'seq': 2, 'gen': 2, 'orders': 2, 'snapshots_open': 0, 'snapshots_total': 0, 'metrics': 1, 'points_live': 1001, 'volume_bytes': 28539, 'wal_bytes': 0, 'seg_bytes': 28058, 'manifest_bytes': 347, 'orders_bytes': 134, 'tmp_bytes': 0, 'memory_rss_bytes': 7229440, 'memory_sys_bytes': 12016656, 'goroutines': 4, 'limits'"
+    },
+    {
+      "ok": true,
+      "label": "second restart healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "data stable across repeated recovery",
+      "detail": "1001"
+    },
+    {
+      "ok": true,
+      "label": "idempotency stable across repeated recovery",
+      "detail": "{'committed': True, 'idempotent': True, 'items': 0, 'ok': True, 'op': 'write', 'order_id': '81076a9d-torn-a', 'seq': 1, 'server_time': '2026-12-11T01:14:39.364112462Z'}"
+    },
+    {
+      "ok": true,
+      "label": "no temp residual files",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "recovery logged torn WAL tail truncation",
+      "detail": "recovery message present"
+    }
+  ],
+  "error": null,
+  "metrics": {}
+}

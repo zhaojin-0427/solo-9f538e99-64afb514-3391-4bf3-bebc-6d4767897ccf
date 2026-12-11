@@ -1,0 +1,11 @@
+{
+  "suite": "chaos",
+  "name": "skipped-in-base-url-mode",
+  "ok": true,
+  "skipped": true,
+  "skip_reason": "process crash injection requires spawn mode; use scripts/selftest.py without --base-url",
+  "duration_ms": 0,
+  "checks": [],
+  "error": null,
+  "metrics": {}
+}

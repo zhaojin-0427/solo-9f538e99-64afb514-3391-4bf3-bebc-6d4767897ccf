@@ -1,0 +1,457 @@
+{
+  "suite": "big_scenario",
+  "name": "160k-load-upgrade-erase-rewrite-volume-rss",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 26333,
+  "checks": [
+    {
+      "ok": true,
+      "label": "init chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0000', 'seq': 23, 'server_time': '2026-12-11T01:16:06.660790887Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0001', 'seq': 24, 'server_time': '2026-12-11T01:16:06.832991391Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0002', 'seq': 25, 'server_time': '2026-12-11T01:16:07.014365436Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0003', 'seq': 26, 'server_time': '2026-12-11T01:16:07.221296779Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0004', 'seq': 27, 'server_time': '2026-12-11T01:16:07.418734307Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0005', 'seq': 28, 'server_time': '2026-12-11T01:16:07.614150074Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 6 [120001,140000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0006', 'seq': 29, 'server_time': '2026-12-11T01:16:07.814646849Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 7 [140001,160000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0007', 'seq': 30, 'server_time': '2026-12-11T01:16:08.004792026Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk replay idempotent",
+      "detail": "{'committed': True, 'idempotent': True, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-init-0000', 'seq': 23, 'server_time': '2026-12-11T01:16:08.17118432Z'}"
+    },
+    {
+      "ok": true,
+      "label": "open big snapshot",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:16:08.173142789Z', 'id': 2, 'ok': True, 'seq': 30, 'snapshot_id': '2', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up1-0000', 'seq': 31, 'server_time': '2026-12-11T01:16:08.36893849Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up1-0001', 'seq': 32, 'server_time': '2026-12-11T01:16:08.538918162Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up1-0002', 'seq': 33, 'server_time': '2026-12-11T01:16:08.834359194Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up1-0003', 'seq': 34, 'server_time': '2026-12-11T01:16:09.029970308Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up1-0004', 'seq': 35, 'server_time': '2026-12-11T01:16:09.247525428Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up1-0005', 'seq': 36, 'server_time': '2026-12-11T01:16:09.437783255Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 1 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up2-0000', 'seq': 37, 'server_time': '2026-12-11T01:16:09.586054773Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up2-0001', 'seq': 38, 'server_time': '2026-12-11T01:16:09.783846412Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up2-0002', 'seq': 39, 'server_time': '2026-12-11T01:16:09.940721138Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up2-0003', 'seq': 40, 'server_time': '2026-12-11T01:16:10.113662856Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up2-0004', 'seq': 41, 'server_time': '2026-12-11T01:16:10.284716212Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up2-0005', 'seq': 42, 'server_time': '2026-12-11T01:16:10.476025229Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 2 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up3-0000', 'seq': 43, 'server_time': '2026-12-11T01:16:10.730375911Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up3-0001', 'seq': 44, 'server_time': '2026-12-11T01:16:11.4562381Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up3-0002', 'seq': 45, 'server_time': '2026-12-11T01:16:12.227544978Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up3-0003', 'seq': 46, 'server_time': '2026-12-11T01:16:12.942875133Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up3-0004', 'seq': 47, 'server_time': '2026-12-11T01:16:13.542972678Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up3-0005', 'seq': 48, 'server_time': '2026-12-11T01:16:14.233028523Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 3 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up4-0000', 'seq': 49, 'server_time': '2026-12-11T01:16:15.005224154Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up4-0001', 'seq': 50, 'server_time': '2026-12-11T01:16:15.640020316Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up4-0002', 'seq': 51, 'server_time': '2026-12-11T01:16:16.285342836Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up4-0003', 'seq': 52, 'server_time': '2026-12-11T01:16:16.921898098Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up4-0004', 'seq': 53, 'server_time': '2026-12-11T01:16:17.598658337Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up4-0005', 'seq': 54, 'server_time': '2026-12-11T01:16:18.247789386Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 4 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up5-0000', 'seq': 55, 'server_time': '2026-12-11T01:16:19.011340997Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up5-0001', 'seq': 56, 'server_time': '2026-12-11T01:16:19.711713948Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up5-0002', 'seq': 57, 'server_time': '2026-12-11T01:16:20.4340005Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up5-0003', 'seq': 58, 'server_time': '2026-12-11T01:16:21.14571567Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up5-0004', 'seq': 59, 'server_time': '2026-12-11T01:16:21.887960449Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-up5-0005', 'seq': 60, 'server_time': '2026-12-11T01:16:22.606841018Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 5 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=1 is v6",
+      "detail": "{'metric': 'bigfc560ce6', 'ts': 1, 'version': 6, 'value': 5000001}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=39999 is v6",
+      "detail": "{'metric': 'bigfc560ce6', 'ts': 39999, 'version': 6, 'value': 5039999}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=40000 is v6",
+      "detail": "{'metric': 'bigfc560ce6', 'ts': 40000, 'version': 6, 'value': 5040000}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=60000 is v6",
+      "detail": "{'metric': 'bigfc560ce6', 'ts': 60000, 'version': 6, 'value': 5060000}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=120000 is v6",
+      "detail": "{'metric': 'bigfc560ce6', 'ts': 120000, 'version': 6, 'value': 5120000}"
+    },
+    {
+      "ok": true,
+      "label": "big erase [40000,160000]",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'erase', 'order_id': 'fc560ce6-big-erase', 'seq': 61, 'server_time': '2026-12-11T01:16:24.664310623Z'}"
+    },
+    {
+      "ok": true,
+      "label": "rw chunk 0 [100000,109999]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-rw-0000', 'seq': 62, 'server_time': '2026-12-11T01:16:25.09951847Z'}"
+    },
+    {
+      "ok": true,
+      "label": "rw chunk 1 [110000,110000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': 'fc560ce6-rw-0001', 'seq': 63, 'server_time': '2026-12-11T01:16:25.10311083Z'}"
+    },
+    {
+      "ok": true,
+      "label": "rewrite 100000..110000 in 2 chunks (10000+1)",
+      "detail": "2"
+    },
+    {
+      "ok": true,
+      "label": "open-snapshot compaction",
+      "detail": "{'compacted': True, 'gen': 4, 'memory_rss_bytes': 50483200, 'ok': True, 'points_live': 70012, 'seg_bytes': 7000732, 'seq': 63, 'stats': {'ok': True, 'service': 'tsstore', 'version': '1.0.0', 'seq': 63, 'gen': 4, 'orders': 63, 'snapshots_open': 1, 'snapshots_total': 2, 'metrics': 9, 'points_live': 70012, 'volume_bytes': 7005904, 'wal_bytes': 0, 'seg_bytes': 7000732, 'manifest_bytes': 1079, 'orders_bytes': 4093, 'tmp_bytes': 0, 'memory_rss_bytes': 50483200, 'memory_sys_bytes': 148403248, 'goroutin"
+    },
+    {
+      "ok": true,
+      "label": "open-snapshot compacted volume <= 10 MiB",
+      "detail": "7005904 (6.68 MiB)"
+    },
+    {
+      "ok": true,
+      "label": "resident RSS <= 64 MiB after open compaction",
+      "detail": "48.14 MiB"
+    },
+    {
+      "ok": true,
+      "label": "current count = 50000",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "current ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "current key set exactly matches derived state",
+      "detail": "got=50000 expected=50000 missing=[] extra=[]"
+    },
+    {
+      "ok": true,
+      "label": "all current (version,value) exact",
+      "detail": "mismatches=[]"
+    },
+    {
+      "ok": true,
+      "label": "ts=40000 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=99999 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=110001 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=120000 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=120001 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=160000 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "current NDJSON stream count",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "NDJSON ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "current buckets",
+      "detail": "51"
+    },
+    {
+      "ok": true,
+      "label": "bucket keys match",
+      "detail": "51 vs 51"
+    },
+    {
+      "ok": true,
+      "label": "all bucket count/min/max/sum exact",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "step=1 yields one bucket per live point",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "snapshot still open",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:16:08.173142789Z', 'id': 2, 'ok': True, 'seq': 30, 'snapshot_id': '2', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "snapshot count = 160000",
+      "detail": "160000"
+    },
+    {
+      "ok": true,
+      "label": "snapshot is exactly ts 1..160000 ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "snapshot retains initial v1 values",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "snapshot NDJSON stream 160k",
+      "detail": "160000"
+    },
+    {
+      "ok": true,
+      "label": "snapshot bucket keys",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "snapshot bucket aggregates exact",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "close big snapshot",
+      "detail": "{'closed_at': '2026-12-11T01:16:32.18955959Z', 'created_at': '2026-12-11T01:16:08.173142789Z', 'id': 2, 'ok': True, 'seq': 30, 'snapshot_id': '2', 'status': 'closed'}"
+    },
+    {
+      "ok": true,
+      "label": "closed-snapshot compaction",
+      "detail": "{'compacted': True, 'gen': 5, 'memory_rss_bytes': 50606080, 'ok': True, 'points_live': 70012, 'seg_bytes': 1960366, 'seq': 63, 'stats': {'ok': True, 'service': 'tsstore', 'version': '1.0.0', 'seq': 63, 'gen': 5, 'orders': 63, 'snapshots_open': 0, 'snapshots_total': 2, 'metrics': 9, 'points_live': 70012, 'volume_bytes': 1965384, 'wal_bytes': 0, 'seg_bytes': 1960366, 'manifest_bytes': 925, 'orders_bytes': 4093, 'tmp_bytes': 0, 'memory_rss_bytes': 50606080, 'memory_sys_bytes': 148403248, 'goroutine"
+    },
+    {
+      "ok": true,
+      "label": "closed compacted volume <= 3 MiB",
+      "detail": "1965384 (1.87 MiB)"
+    },
+    {
+      "ok": true,
+      "label": "resident RSS <= 64 MiB after close compaction",
+      "detail": "48.26 MiB"
+    },
+    {
+      "ok": true,
+      "label": "current still 50000 after close/compact",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "current exact after close/compact",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "closed snapshot read either reclaimed(409) or served(200)",
+      "detail": "409"
+    }
+  ],
+  "error": null,
+  "metrics": {
+    "init_chunks": 8,
+    "big_snapshot_id": 2,
+    "big_pin_seq": 30,
+    "rss_before_compact": 50577408,
+    "volume_open_bytes": 7005904,
+    "rss_open_bytes": 50483200,
+    "volume_closed_bytes": 1965384,
+    "rss_closed_bytes": 50606080,
+    "big_scenario_seconds": 26.3
+  }
+}

@@ -1,0 +1,469 @@
+{
+  "suite": "big_scenario",
+  "name": "160k-load-upgrade-erase-rewrite-volume-rss",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 23435,
+  "checks": [
+    {
+      "ok": true,
+      "label": "init chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0000', 'seq': 1, 'server_time': '2026-12-11T01:14:15.252604295Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0001', 'seq': 2, 'server_time': '2026-12-11T01:14:15.486611299Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0002', 'seq': 3, 'server_time': '2026-12-11T01:14:15.670174366Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0003', 'seq': 4, 'server_time': '2026-12-11T01:14:15.855487209Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0004', 'seq': 5, 'server_time': '2026-12-11T01:14:16.024441265Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0005', 'seq': 6, 'server_time': '2026-12-11T01:14:16.212191563Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 6 [120001,140000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0006', 'seq': 7, 'server_time': '2026-12-11T01:14:16.379723405Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk 7 [140001,160000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0007', 'seq': 8, 'server_time': '2026-12-11T01:14:16.569033391Z'}"
+    },
+    {
+      "ok": true,
+      "label": "init chunk replay idempotent",
+      "detail": "{'committed': True, 'idempotent': True, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-init-0000', 'seq': 1, 'server_time': '2026-12-11T01:14:16.721021595Z'}"
+    },
+    {
+      "ok": true,
+      "label": "open big snapshot",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:14:16.722409703Z', 'id': 1, 'ok': True, 'seq': 8, 'snapshot_id': '1', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up1-0000', 'seq': 9, 'server_time': '2026-12-11T01:14:16.879576678Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up1-0001', 'seq': 10, 'server_time': '2026-12-11T01:14:17.039079464Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up1-0002', 'seq': 11, 'server_time': '2026-12-11T01:14:17.214576696Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up1-0003', 'seq': 12, 'server_time': '2026-12-11T01:14:17.505807721Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up1-0004', 'seq': 13, 'server_time': '2026-12-11T01:14:17.684457976Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up1 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up1-0005', 'seq': 14, 'server_time': '2026-12-11T01:14:17.868037781Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 1 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up2-0000', 'seq': 15, 'server_time': '2026-12-11T01:14:18.0176727Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up2-0001', 'seq': 16, 'server_time': '2026-12-11T01:14:18.21764106Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up2-0002', 'seq': 17, 'server_time': '2026-12-11T01:14:18.393328714Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up2-0003', 'seq': 18, 'server_time': '2026-12-11T01:14:18.587967533Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up2-0004', 'seq': 19, 'server_time': '2026-12-11T01:14:18.770377805Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up2 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up2-0005', 'seq': 20, 'server_time': '2026-12-11T01:14:18.953604071Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 2 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up3-0000', 'seq': 21, 'server_time': '2026-12-11T01:14:19.146081139Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up3-0001', 'seq': 22, 'server_time': '2026-12-11T01:14:19.440404693Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up3-0002', 'seq': 23, 'server_time': '2026-12-11T01:14:20.058826722Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up3-0003', 'seq': 24, 'server_time': '2026-12-11T01:14:20.743702074Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up3-0004', 'seq': 25, 'server_time': '2026-12-11T01:14:21.389098217Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up3 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up3-0005', 'seq': 26, 'server_time': '2026-12-11T01:14:21.991131055Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 3 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up4-0000', 'seq': 27, 'server_time': '2026-12-11T01:14:22.463827949Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up4-0001', 'seq': 28, 'server_time': '2026-12-11T01:14:23.020952978Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up4-0002', 'seq': 29, 'server_time': '2026-12-11T01:14:23.504974477Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up4-0003', 'seq': 30, 'server_time': '2026-12-11T01:14:24.10958886Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up4-0004', 'seq': 31, 'server_time': '2026-12-11T01:14:24.74422231Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up4 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up4-0005', 'seq': 32, 'server_time': '2026-12-11T01:14:25.304661523Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 4 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 0 [1,20000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up5-0000', 'seq': 33, 'server_time': '2026-12-11T01:14:25.853338793Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 1 [20001,40000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up5-0001', 'seq': 34, 'server_time': '2026-12-11T01:14:26.33605219Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 2 [40001,60000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up5-0002', 'seq': 35, 'server_time': '2026-12-11T01:14:26.999059432Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 3 [60001,80000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up5-0003', 'seq': 36, 'server_time': '2026-12-11T01:14:27.613198749Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 4 [80001,100000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up5-0004', 'seq': 37, 'server_time': '2026-12-11T01:14:28.213320955Z'}"
+    },
+    {
+      "ok": true,
+      "label": "up5 chunk 5 [100001,120000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 20000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-up5-0005', 'seq': 38, 'server_time': '2026-12-11T01:14:28.731228155Z'}"
+    },
+    {
+      "ok": true,
+      "label": "round 5 has 6 chunks",
+      "detail": "6"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=1 is v6",
+      "detail": "{'metric': 'big81076a9d', 'ts': 1, 'version': 6, 'value': 5000001}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=39999 is v6",
+      "detail": "{'metric': 'big81076a9d', 'ts': 39999, 'version': 6, 'value': 5039999}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=40000 is v6",
+      "detail": "{'metric': 'big81076a9d', 'ts': 40000, 'version': 6, 'value': 5040000}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=60000 is v6",
+      "detail": "{'metric': 'big81076a9d', 'ts': 60000, 'version': 6, 'value': 5060000}"
+    },
+    {
+      "ok": true,
+      "label": "after 5 rounds ts=120000 is v6",
+      "detail": "{'metric': 'big81076a9d', 'ts': 120000, 'version': 6, 'value': 5120000}"
+    },
+    {
+      "ok": true,
+      "label": "big erase [40000,160000]",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'erase', 'order_id': '81076a9d-big-erase', 'seq': 39, 'server_time': '2026-12-11T01:14:30.57786694Z'}"
+    },
+    {
+      "ok": true,
+      "label": "rw chunk 0 [100000,109999]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '81076a9d-rw-0000', 'seq': 40, 'server_time': '2026-12-11T01:14:31.016567271Z'}"
+    },
+    {
+      "ok": true,
+      "label": "rw chunk 1 [110000,110000]",
+      "detail": "status=200 resp={'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '81076a9d-rw-0001', 'seq': 41, 'server_time': '2026-12-11T01:14:31.020307759Z'}"
+    },
+    {
+      "ok": true,
+      "label": "rewrite 100000..110000 in 2 chunks (10000+1)",
+      "detail": "2"
+    },
+    {
+      "ok": true,
+      "label": "open-snapshot compaction",
+      "detail": "{'compacted': True, 'gen': 2, 'memory_rss_bytes': 51036160, 'ok': True, 'points_live': 50000, 'seg_bytes': 5880060, 'seq': 41, 'stats': {'ok': True, 'service': 'tsstore', 'version': '1.0.0', 'seq': 41, 'gen': 2, 'orders': 41, 'snapshots_open': 1, 'snapshots_total': 1, 'metrics': 1, 'points_live': 50000, 'volume_bytes': 5883420, 'wal_bytes': 0, 'seg_bytes': 5880060, 'manifest_bytes': 680, 'orders_bytes': 2680, 'tmp_bytes': 0, 'memory_rss_bytes': 51036160, 'memory_sys_bytes': 152335408, 'goroutine"
+    },
+    {
+      "ok": true,
+      "label": "open-snapshot compacted volume <= 10 MiB",
+      "detail": "5883420 (5.61 MiB)"
+    },
+    {
+      "ok": true,
+      "label": "physical data dir <= 10 MiB while snapshot open",
+      "detail": "5.61 MiB"
+    },
+    {
+      "ok": true,
+      "label": "resident RSS <= 64 MiB after open compaction",
+      "detail": "48.67 MiB"
+    },
+    {
+      "ok": true,
+      "label": "current count = 50000",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "current ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "current key set exactly matches derived state",
+      "detail": "got=50000 expected=50000 missing=[] extra=[]"
+    },
+    {
+      "ok": true,
+      "label": "all current (version,value) exact",
+      "detail": "mismatches=[]"
+    },
+    {
+      "ok": true,
+      "label": "ts=40000 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=99999 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=110001 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=120000 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=120001 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ts=160000 erased/absent",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "current NDJSON stream count",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "NDJSON ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "current buckets",
+      "detail": "51"
+    },
+    {
+      "ok": true,
+      "label": "bucket keys match",
+      "detail": "51 vs 51"
+    },
+    {
+      "ok": true,
+      "label": "all bucket count/min/max/sum exact",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "step=1 yields one bucket per live point",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "snapshot still open",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:14:16.722409703Z', 'id': 1, 'ok': True, 'seq': 8, 'snapshot_id': '1', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "snapshot count = 160000",
+      "detail": "160000"
+    },
+    {
+      "ok": true,
+      "label": "snapshot is exactly ts 1..160000 ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "snapshot retains initial v1 values",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "snapshot NDJSON stream 160k",
+      "detail": "160000"
+    },
+    {
+      "ok": true,
+      "label": "snapshot bucket keys",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "snapshot bucket aggregates exact",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "close big snapshot",
+      "detail": "{'closed_at': '2026-12-11T01:14:37.944988189Z', 'created_at': '2026-12-11T01:14:16.722409703Z', 'id': 1, 'ok': True, 'seq': 8, 'snapshot_id': '1', 'status': 'closed'}"
+    },
+    {
+      "ok": true,
+      "label": "closed-snapshot compaction",
+      "detail": "{'compacted': True, 'gen': 3, 'memory_rss_bytes': 50753536, 'ok': True, 'points_live': 50000, 'seg_bytes': 1400030, 'seq': 41, 'stats': {'ok': True, 'service': 'tsstore', 'version': '1.0.0', 'seq': 41, 'gen': 3, 'orders': 41, 'snapshots_open': 0, 'snapshots_total': 1, 'metrics': 1, 'points_live': 50000, 'volume_bytes': 1403238, 'wal_bytes': 0, 'seg_bytes': 1400030, 'manifest_bytes': 528, 'orders_bytes': 2680, 'tmp_bytes': 0, 'memory_rss_bytes': 50753536, 'memory_sys_bytes': 152335408, 'goroutine"
+    },
+    {
+      "ok": true,
+      "label": "closed compacted volume <= 3 MiB",
+      "detail": "1403238 (1.34 MiB)"
+    },
+    {
+      "ok": true,
+      "label": "physical data dir <= 3 MiB after close",
+      "detail": "1.34 MiB"
+    },
+    {
+      "ok": true,
+      "label": "resident RSS <= 64 MiB after close compaction",
+      "detail": "48.40 MiB"
+    },
+    {
+      "ok": true,
+      "label": "current still 50000 after close/compact",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "current exact after close/compact",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "closed snapshot read either reclaimed(409) or served(200)",
+      "detail": "409"
+    }
+  ],
+  "error": null,
+  "metrics": {
+    "init_chunks": 8,
+    "big_snapshot_id": 1,
+    "big_pin_seq": 8,
+    "rss_before_compact": 49504256,
+    "volume_open_bytes": 5883420,
+    "rss_open_bytes": 51036160,
+    "physical_dir_open_bytes": 5883420,
+    "volume_closed_bytes": 1403238,
+    "rss_closed_bytes": 50753536,
+    "physical_dir_closed_bytes": 1403238,
+    "big_scenario_seconds": 23.4
+  }
+}

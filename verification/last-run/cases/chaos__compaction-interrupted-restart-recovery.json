@@ -1,0 +1,207 @@
+{
+  "suite": "chaos",
+  "name": "compaction-interrupted-restart-recovery",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 5177,
+  "checks": [
+    {
+      "ok": true,
+      "label": "compact-interrupt 0 healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 0 write chunk 0",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci0-w0', 'seq': 1, 'server_time': '2026-12-11T01:21:31.121948486Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 write chunk 1",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci0-w1', 'seq': 2, 'server_time': '2026-12-11T01:21:31.223518185Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 write chunk 2",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci0-w2', 'seq': 3, 'server_time': '2026-12-11T01:21:31.331179221Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 write chunk 3",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci0-w3', 'seq': 4, 'server_time': '2026-12-11T01:21:31.430609245Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 snapshot",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:21:31.431613148Z', 'id': 1, 'ok': True, 'seq': 4, 'snapshot_id': '1', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "compact-interrupt 0 restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 0 all 40k points survive compaction interruption",
+      "detail": "40000"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 snapshot registry survives",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 compaction succeeds after crash",
+      "detail": "2240998"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 repeated restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 0 stable after repeated recovery",
+      "detail": "40000"
+    },
+    {
+      "ok": true,
+      "label": "ci 0 temp files cleaned",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "compact-interrupt 1 healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 1 write chunk 0",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci1-w0', 'seq': 1, 'server_time': '2026-12-11T01:21:32.725909586Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 write chunk 1",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci1-w1', 'seq': 2, 'server_time': '2026-12-11T01:21:32.830148501Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 write chunk 2",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci1-w2', 'seq': 3, 'server_time': '2026-12-11T01:21:32.94878729Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 write chunk 3",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci1-w3', 'seq': 4, 'server_time': '2026-12-11T01:21:33.051981012Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 snapshot",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:21:33.053246387Z', 'id': 1, 'ok': True, 'seq': 4, 'snapshot_id': '1', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "compact-interrupt 1 restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 1 all 40k points survive compaction interruption",
+      "detail": "40000"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 snapshot registry survives",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 compaction succeeds after crash",
+      "detail": "2240998"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 repeated restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 1 stable after repeated recovery",
+      "detail": "40000"
+    },
+    {
+      "ok": true,
+      "label": "ci 1 temp files cleaned",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "compact-interrupt 2 healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 2 write chunk 0",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci2-w0', 'seq': 1, 'server_time': '2026-12-11T01:21:34.394764983Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 write chunk 1",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci2-w1', 'seq': 2, 'server_time': '2026-12-11T01:21:34.495772603Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 write chunk 2",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci2-w2', 'seq': 3, 'server_time': '2026-12-11T01:21:34.609267938Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 write chunk 3",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 10000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-ci2-w3', 'seq': 4, 'server_time': '2026-12-11T01:21:34.71827959Z'}"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 snapshot",
+      "detail": "{'closed_at': '', 'created_at': '2026-12-11T01:21:34.719416293Z', 'id': 1, 'ok': True, 'seq': 4, 'snapshot_id': '1', 'status': 'open'}"
+    },
+    {
+      "ok": true,
+      "label": "compact-interrupt 2 restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 2 all 40k points survive compaction interruption",
+      "detail": "40000"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 snapshot registry survives",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 compaction succeeds after crash",
+      "detail": "2240998"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 repeated restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "ci 2 stable after repeated recovery",
+      "detail": "40000"
+    },
+    {
+      "ok": true,
+      "label": "ci 2 temp files cleaned",
+      "detail": "[]"
+    }
+  ],
+  "error": null,
+  "metrics": {}
+}

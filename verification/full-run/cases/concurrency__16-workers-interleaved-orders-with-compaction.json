@@ -1,0 +1,37 @@
+{
+  "suite": "concurrency",
+  "name": "16-workers-interleaved-orders-with-compaction",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 2078,
+  "checks": [
+    {
+      "ok": true,
+      "label": "all concurrent orders committed without errors",
+      "detail": "[]"
+    },
+    {
+      "ok": true,
+      "label": "concurrent total 160000 points visible",
+      "detail": "160000"
+    },
+    {
+      "ok": true,
+      "label": "concurrent read ascending",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "concurrent order replay idempotent",
+      "detail": "{'committed': True, 'idempotent': True, 'items': 500, 'ok': True, 'op': 'write', 'order_id': '81076a9d-cc-w7-o3', 'seq': 80, 'server_time': '2026-12-11T01:14:14.575768824Z'}"
+    },
+    {
+      "ok": true,
+      "label": "final concurrent compact",
+      "detail": "5063619"
+    }
+  ],
+  "error": null,
+  "metrics": {}
+}

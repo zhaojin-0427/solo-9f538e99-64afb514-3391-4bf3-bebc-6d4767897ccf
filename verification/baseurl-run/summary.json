@@ -1,0 +1,59 @@
+{
+  "generated_at": "2026-12-11T01:16:37+0000",
+  "mode": "base-url",
+  "base_url": "http://127.0.0.1:18080",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "measurements": {
+    "stability_stream_points": 20000,
+    "big_init_points": 160000,
+    "big_upgrade_point_versions": 600000,
+    "big_erase_range": "40000-160000",
+    "big_rewrite_points": 10001,
+    "volume_open_MiB": 6.681,
+    "volume_closed_MiB": 1.874,
+    "rss_open_MiB": 48.14,
+    "rss_closed_MiB": 48.26,
+    "big_scenario_seconds": 26.3,
+    "concurrency_points": 160000
+  },
+  "cases": [
+    {
+      "suite": "contract",
+      "name": "validation-idempotency-conflicts",
+      "ok": true,
+      "duration_ms": 26
+    },
+    {
+      "suite": "semantics",
+      "name": "version-erase-buckets",
+      "ok": true,
+      "duration_ms": 21
+    },
+    {
+      "suite": "stability",
+      "name": "snapshot-stream-immune-to-mutation-compaction",
+      "ok": true,
+      "duration_ms": 2162
+    },
+    {
+      "suite": "big_scenario",
+      "name": "160k-load-upgrade-erase-rewrite-volume-rss",
+      "ok": true,
+      "duration_ms": 26333
+    },
+    {
+      "suite": "concurrency",
+      "name": "16-workers-interleaved-orders-with-compaction",
+      "ok": true,
+      "duration_ms": 4608
+    },
+    {
+      "suite": "chaos",
+      "name": "skipped-in-base-url-mode",
+      "ok": true,
+      "duration_ms": 0
+    }
+  ]
+}

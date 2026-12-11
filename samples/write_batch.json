@@ -1,0 +1,24 @@
+{
+  "order_id": "cabinet-01-20261211-0001",
+  "op": "write",
+  "points": [
+    {
+      "metric": "cabinet-01.temperature",
+      "ts": 1796948561000,
+      "version": 1,
+      "value": 2350
+    },
+    {
+      "metric": "cabinet-01.humidity",
+      "ts": 1796948561000,
+      "version": 1,
+      "value": 4120
+    },
+    {
+      "metric": "cabinet-01.temperature",
+      "ts": 1796948562000,
+      "version": 2,
+      "value": 2361
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "suite": "contract",
+  "name": "validation-idempotency-conflicts",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 45,
+  "checks": [
+    {
+      "ok": true,
+      "label": "health 200 ok",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "root catalog lists endpoints",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "stats exposes seq + volume",
+      "detail": "200"
+    },
+    {
+      "ok": true,
+      "label": "seq endpoint",
+      "detail": "{'ok': True, 'seq': 0}"
+    },
+    {
+      "ok": true,
+      "label": "volume endpoint",
+      "detail": "{'limits': {'resident_bytes': 67108864, 'snapshot_closed_compact_bytes': 3145728, 'snapshot_open_compact_bytes': 10485760}, 'manifest_bytes': 191, 'ok': True, 'orders_bytes': 0, 'points_live': 0, 'seg_bytes': 0, 'seq': 0, 'tmp_bytes': 0, 'volume_bytes': 191, 'wal_bytes': 0}"
+    },
+    {
+      "ok": true,
+      "label": "empty metric name -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_metric\",\"message\":\"metric/point name must be 1..64 UTF-8 bytes, got empty\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "metric 65 bytes -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_metric\",\"message\":\"metric/point name \\\"mmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmmm\\\" is 65 bytes; limit is 64\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "invalid UTF-8 body -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_utf8\",\"message\":\"request body must be valid UTF-8\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "negative timestamp -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_timestamp\",\"message\":\"timestamp must be non-negative, got -1\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "float timestamp -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_timestamp\",\"message\":\"timestamp must be a non-negative integer millisecond value\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "timestamp overflow -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_timestamp\",\"message\":\"timestamp must be a non-negative integer millisecond value\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "version zero -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_version\",\"message\":\"version must be a positive integer, got 0\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "version negative -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_version\",\"message\":\"version must be a positive integer, got -3\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "float version -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_version\",\"message\":\"version must be a positive integer\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "value overflow -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_value\",\"message\":\"value must be a signed 64-bit integer\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "value underflow -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_value\",\"message\":\"value must be a signed 64-bit integer\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "missing points -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"missing_points\",\"message\":\"write request requires a non-empty points array or a single point object\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "empty points array -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"empty_batch\",\"message\":\"batch must contain at least one point\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "erase start>end -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_interval\",\"message\":\"interval start 100 must be \\u003c= end 1\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "erase negative bound -> 422",
+      "detail": "status=422 body={\"code\":422,\"error\":\"invalid_interval\",\"message\":\"interval bounds must be non-negative milliseconds\",\"ok\":false}\n"
+    },
+    {
+      "ok": true,
+      "label": "bucket step=0 -> 422",
+      "detail": "422"
+    },
+    {
+      "ok": true,
+      "label": "bucket missing step -> 422",
+      "detail": "422"
+    },
+    {
+      "ok": true,
+      "label": "unknown snapshot -> 404",
+      "detail": "404"
+    },
+    {
+      "ok": true,
+      "label": "non-numeric snapshot id -> 404",
+      "detail": "404"
+    },
+    {
+      "ok": true,
+      "label": "unknown route -> 404",
+      "detail": "404"
+    },
+    {
+      "ok": true,
+      "label": "first order committed",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 2, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-idem-1', 'seq': 1, 'server_time': '2026-12-11T01:20:46.896795992Z'}"
+    },
+    {
+      "ok": true,
+      "label": "same order+params replay is idempotent with same seq",
+      "detail": "{'committed': True, 'idempotent': True, 'items': 2, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-idem-1', 'seq': 1, 'server_time': '2026-12-11T01:20:46.897840595Z'}"
+    },
+    {
+      "ok": true,
+      "label": "same order id different params -> 409",
+      "detail": "{'code': 409, 'error': 'order_parameter_conflict', 'message': 'order_id \"46dd8a0f-idem-1\" was already committed with different parameters', 'ok': False}"
+    },
+    {
+      "ok": true,
+      "label": "conflict base write",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "same point/ts/version different value -> 409",
+      "detail": "{'code': 409, 'error': 'version_value_conflict', 'message': 'metric \"46dd8a0f-conf\" ts=1 version=1 already has value 100; refusing value 200', 'ok': False}"
+    },
+    {
+      "ok": true,
+      "label": "batch with conflicting item rolls back",
+      "detail": "{'code': 409, 'error': 'version_value_conflict', 'message': 'metric \"46dd8a0f-conf\" ts=1 version=1 already has value 100; refusing value 200', 'ok': False}"
+    },
+    {
+      "ok": true,
+      "label": "rollback leaves neither the good item nor the conflict",
+      "detail": "{1: 100}"
+    },
+    {
+      "ok": true,
+      "label": "same point/ts/version SAME value accepted",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-cf-same', 'seq': 3, 'server_time': '2026-12-11T01:20:46.905183383Z'}"
+    }
+  ],
+  "error": null,
+  "metrics": {}
+}

@@ -1,0 +1,97 @@
+{
+  "suite": "semantics",
+  "name": "version-erase-buckets",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 32,
+  "checks": [
+    {
+      "ok": true,
+      "label": "version 1 write",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-v1', 'seq': 4, 'server_time': '2026-12-11T01:20:46.907652336Z'}"
+    },
+    {
+      "ok": true,
+      "label": "version 2 write",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-v2', 'seq': 5, 'server_time': '2026-12-11T01:20:46.909320838Z'}"
+    },
+    {
+      "ok": true,
+      "label": "version 3 write",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-v3', 'seq': 6, 'server_time': '2026-12-11T01:20:46.910955445Z'}"
+    },
+    {
+      "ok": true,
+      "label": "highest version wins at same ts",
+      "detail": "[{'metric': '46dd8a0f-ver', 'ts': 10, 'version': 3, 'value': 300}]"
+    },
+    {
+      "ok": true,
+      "label": "high version first write",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-hf-high', 'seq': 7, 'server_time': '2026-12-11T01:20:46.91364273Z'}"
+    },
+    {
+      "ok": true,
+      "label": "new lower-version slot accepted as an order",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-hf-low', 'seq': 8, 'server_time': '2026-12-11T01:20:46.915401692Z'}"
+    },
+    {
+      "ok": true,
+      "label": "lower version does not overwrite high version",
+      "detail": "[{'metric': '46dd8a0f-highfirst', 'ts': 11, 'version': 5, 'value': 500}]"
+    },
+    {
+      "ok": true,
+      "label": "erase [41,41]",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'erase', 'order_id': '46dd8a0f-erase-41', 'seq': 12, 'server_time': '2026-12-11T01:20:46.928170729Z'}"
+    },
+    {
+      "ok": true,
+      "label": "closed interval erase removes exactly inclusive bounds",
+      "detail": "[{'metric': '46dd8a0f-erase', 'ts': 40, 'version': 1, 'value': 40}, {'metric': '46dd8a0f-erase', 'ts': 42, 'version': 1, 'value': 42}]"
+    },
+    {
+      "ok": true,
+      "label": "erase before rewrite",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "v1 rewrite after erase accepted (old v1 cleared)",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 1, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-rw-new', 'seq': 15, 'server_time': '2026-12-11T01:20:46.93417551Z'}"
+    },
+    {
+      "ok": true,
+      "label": "post-erase rewrite is the visible point",
+      "detail": "[{'metric': '46dd8a0f-rewrite', 'ts': 20, 'version': 1, 'value': 7000000002}]"
+    },
+    {
+      "ok": true,
+      "label": "bucket fixture write",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 4, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-bkt', 'seq': 16, 'server_time': '2026-12-11T01:20:46.936958787Z'}"
+    },
+    {
+      "ok": true,
+      "label": "buckets query",
+      "detail": "{'aligned': True, 'buckets': [{'bucket': 0, 'count': 3, 'min': -5, 'max': 9000000000000000000, 'sum': 17999999999999999995}, {'bucket': 1000, 'count': 1, 'min': 7, 'max': 7, 'sum': 7}], 'count': 2, 'end': 2000, 'metric': '46dd8a0f-bucket', 'ok': True, 'seq': 16, 'snapshot_id': 0, 'start': 0, 'step': 1000, 'view': 'current'}"
+    },
+    {
+      "ok": true,
+      "label": "aligned non-empty buckets only",
+      "detail": "[0, 1000]"
+    },
+    {
+      "ok": true,
+      "label": "bucket count/min/max/exact arbitrary-precision sum",
+      "detail": "{'bucket': 0, 'count': 3, 'min': -5, 'max': 9000000000000000000, 'sum': 17999999999999999995}"
+    },
+    {
+      "ok": true,
+      "label": "second bucket",
+      "detail": "{'bucket': 1000, 'count': 1, 'min': 7, 'max': 7, 'sum': 7}"
+    }
+  ],
+  "error": null,
+  "metrics": {}
+}

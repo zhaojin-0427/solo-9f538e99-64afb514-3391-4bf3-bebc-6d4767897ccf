@@ -1,0 +1,175 @@
+{
+  "suite": "chaos",
+  "name": "interleaved-orders-kill-halfwrite-atomicity",
+  "ok": true,
+  "skipped": false,
+  "skip_reason": "",
+  "duration_ms": 8752,
+  "checks": [
+    {
+      "ok": true,
+      "label": "interleave 0 healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "interleave 0 restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "replay/commit order a after crash",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 50000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-il0-order-a', 'seq': 1, 'server_time': '2026-12-11T01:21:23.156642738Z'}"
+    },
+    {
+      "ok": true,
+      "label": "order a is all-or-nothing (50000 points)",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "replay/commit order b after crash",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 50000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-il0-order-b', 'seq': 2, 'server_time': '2026-12-11T01:21:23.742569094Z'}"
+    },
+    {
+      "ok": true,
+      "label": "order b is all-or-nothing (50000 points)",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "interleave 0 compact after recovery",
+      "detail": "2800553"
+    },
+    {
+      "ok": true,
+      "label": "interleave 0 second restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "order a survives repeated recovery",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "order b survives repeated recovery",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "interleave 1 healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "interleave 1 restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "replay/commit order a after crash",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 50000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-il1-order-a', 'seq': 1, 'server_time': '2026-12-11T01:21:25.974259978Z'}"
+    },
+    {
+      "ok": true,
+      "label": "order a is all-or-nothing (50000 points)",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "replay/commit order b after crash",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 50000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-il1-order-b', 'seq': 2, 'server_time': '2026-12-11T01:21:26.458524337Z'}"
+    },
+    {
+      "ok": true,
+      "label": "order b is all-or-nothing (50000 points)",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "interleave 1 compact after recovery",
+      "detail": "2800553"
+    },
+    {
+      "ok": true,
+      "label": "interleave 1 second restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "order a survives repeated recovery",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "order b survives repeated recovery",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "interleave 2 healthy",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "interleave 2 restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "replay/commit order a after crash",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 50000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-il2-order-a', 'seq': 1, 'server_time': '2026-12-11T01:21:29.249950607Z'}"
+    },
+    {
+      "ok": true,
+      "label": "order a is all-or-nothing (50000 points)",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "replay/commit order b after crash",
+      "detail": "{'committed': True, 'idempotent': False, 'items': 50000, 'ok': True, 'op': 'write', 'order_id': '46dd8a0f-il2-order-b', 'seq': 2, 'server_time': '2026-12-11T01:21:29.825241471Z'}"
+    },
+    {
+      "ok": true,
+      "label": "order b is all-or-nothing (50000 points)",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "interleave 2 compact after recovery",
+      "detail": "2800553"
+    },
+    {
+      "ok": true,
+      "label": "interleave 2 second restart",
+      "detail": ""
+    },
+    {
+      "ok": true,
+      "label": "order a survives repeated recovery",
+      "detail": "50000"
+    },
+    {
+      "ok": true,
+      "label": "order b survives repeated recovery",
+      "detail": "50000"
+    }
+  ],
+  "error": null,
+  "metrics": {
+    "interleave_iter0_confirmed": {
+      "a": false,
+      "b": false
+    },
+    "interleave_iter1_confirmed": {
+      "a": false,
+      "b": false
+    },
+    "interleave_iter2_confirmed": {
+      "a": false,
+      "b": false
+    }
+  }
+}

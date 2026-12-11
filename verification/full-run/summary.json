@@ -1,0 +1,71 @@
+{
+  "generated_at": "2026-12-11T01:14:52+0000",
+  "mode": "spawn",
+  "base_url": null,
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "measurements": {
+    "stability_stream_points": 20000,
+    "concurrency_points": 160000,
+    "big_init_points": 160000,
+    "big_upgrade_point_versions": 600000,
+    "big_erase_range": "40000-160000",
+    "big_rewrite_points": 10001,
+    "volume_open_MiB": 5.611,
+    "volume_closed_MiB": 1.338,
+    "rss_open_MiB": 48.67,
+    "rss_closed_MiB": 48.4,
+    "big_scenario_seconds": 23.4
+  },
+  "cases": [
+    {
+      "suite": "contract",
+      "name": "validation-idempotency-conflicts",
+      "ok": true,
+      "duration_ms": 43
+    },
+    {
+      "suite": "semantics",
+      "name": "version-erase-buckets",
+      "ok": true,
+      "duration_ms": 27
+    },
+    {
+      "suite": "stability",
+      "name": "snapshot-stream-immune-to-mutation-compaction",
+      "ok": true,
+      "duration_ms": 2076
+    },
+    {
+      "suite": "concurrency",
+      "name": "16-workers-interleaved-orders-with-compaction",
+      "ok": true,
+      "duration_ms": 2078
+    },
+    {
+      "suite": "big_scenario",
+      "name": "160k-load-upgrade-erase-rewrite-volume-rss",
+      "ok": true,
+      "duration_ms": 23435
+    },
+    {
+      "suite": "chaos",
+      "name": "torn-wal-tail-powerloss-recovery",
+      "ok": true,
+      "duration_ms": 830
+    },
+    {
+      "suite": "chaos",
+      "name": "interleaved-orders-kill-halfwrite-atomicity",
+      "ok": true,
+      "duration_ms": 8281
+    },
+    {
+      "suite": "chaos",
+      "name": "compaction-interrupted-restart-recovery",
+      "ok": true,
+      "duration_ms": 5152
+    }
+  ]
+}

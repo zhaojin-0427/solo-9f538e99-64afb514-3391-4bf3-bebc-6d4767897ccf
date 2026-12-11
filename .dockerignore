@@ -1,0 +1,12 @@
+.git
+.gitignore
+verification
+tmp
+*.log
+scripts/__pycache__
+__pycache__
+*.pyc
+# Keep the prebuilt binary out of the build context? It is harmless and the
+# Dockerfile builds from source; exclude to keep the context small.
+bin
+/tmp
